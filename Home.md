@@ -188,11 +188,11 @@ void loop() {
 }
 
 
-    Un acelerómetro es un dispositivo que mide la vibración o la aceleración del movimiento de una estructura.El magnetómetro es un dispositivo para medir campos magnéticos. Este magnetómetro es apto para medir campos magnéticos estáticos y dinámicos.Un giroscopio es un dispositivo que utiliza la gravedad de La Tierra para ayudar a determinar la orientación. Los sensores giroscopios son dispositivos que detectan la velocidad angular, el cambio en el ángulo rotacional por unidad de tiempo. Una Unidad de Medida Inercial (IMU) es un dispositivo capaz de estimar y reportar estados dinámicos específicos como velocidades angulares y aceleraciones.
+Un acelerómetro es un dispositivo que mide la vibración o la aceleración del movimiento de una estructura.El magnetómetro es un dispositivo para medir campos magnéticos. Este magnetómetro es apto para medir campos magnéticos estáticos y dinámicos.Un giroscopio es un dispositivo que utiliza la gravedad de La Tierra para ayudar a determinar la orientación. Los sensores giroscopios son dispositivos que detectan la velocidad angular, el cambio en el ángulo rotacional por unidad de tiempo. Una Unidad de Medida Inercial (IMU) es un dispositivo capaz de estimar y reportar estados dinámicos específicos como velocidades angulares y aceleraciones.
 
 CALCULANDO EL ÁNGULO DE INCLINACIÓN CON EL ACELERÓMETRO DEL MPU6050
 
-    Si tenemos en cuenta que la única fuerza que actúa sobre el sensor es la fuerza de la gravedad. Entonces los valores que obtenemos en las componentes del acelerómetro corresponden a la gravedad y los ángulos de la resultante serán la inclinación del plano del sensor, puesto que la gravedad siempre es vertical.
+Si tenemos en cuenta que la única fuerza que actúa sobre el sensor es la fuerza de la gravedad. Entonces los valores que obtenemos en las componentes del acelerómetro corresponden a la gravedad y los ángulos de la resultante serán la inclinación del plano del sensor, puesto que la gravedad siempre es vertical.
 
 Para entenderlo mejor, asumiremos que estamos en un plano X-Z e inclinamos el MPU6050 un ángulo θ, dicho ángulo se calcula de la siguiente forma:
 
