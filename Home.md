@@ -22,7 +22,7 @@ Conexión
 
 Programación
 
-// Librerias I2C para controlar el mpu6050
+`// Librerias I2C para controlar el mpu6050
 // la libreria MPU6050.h necesita I2Cdev.h, I2Cdev.h necesita Wire.h
 #include "I2Cdev.h"
 #include "MPU6050.h"
@@ -60,7 +60,7 @@ void loop() {
   Serial.println(gz);
 
   delay(100);
-}
+}`
 
 
 ¿CÓMO PODEMOS CALIBRAR NUESTRO MPU6050?
