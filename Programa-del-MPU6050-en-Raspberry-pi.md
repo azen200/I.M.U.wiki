@@ -1,6 +1,6 @@
 Para leer el ángulo de inclinación utilizando el sensor MPU6050 en una Raspberry Pi, puedes utilizar Python y la biblioteca "smbus" para la comunicación I2C. Además, puedes usar la biblioteca MPU6050 para facilitar la lectura de datos desde el sensor.
 
-``import time`
+`import time`
 `from mpu6050 import mpu6050`
 `from math import atan2, degrees, pi`
 
@@ -51,4 +51,4 @@ Para leer el ángulo de inclinación utilizando el sensor MPU6050 en una Raspber
         `print("Programa terminado por el usuario.")`
 
 `if __name__ == "__main__":`
-    `main()``
+    `main()`
