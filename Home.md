@@ -128,7 +128,7 @@ Con un acelerómetro podemos medir esta aceleración, teniendo en cuenta que a p
 
 `}`
 
-## ¿CÓMO PODEMOS CALIBRAR NUESTRO MPU6050?
+## ¿Cómo podemos calibrar el MPU6050?
 
 Esto es necesario ya que el sensor MPU6050 probablemente no se encuentre 100% en una posición horizontal, esto debido a que el sensor al ser soldado en el módulo puede estar desnivelado agregando un error en cada componente. Para solucionar este problema, se puede configurar en el módulo MPU6050 OFFSETS y de esta forma compensar los errores que podamos tener.
 
@@ -330,7 +330,7 @@ SKETCH:
 
 Un acelerómetro es un dispositivo que mide la vibración o la aceleración del movimiento de una estructura.El magnetómetro es un dispositivo para medir campos magnéticos. Este magnetómetro es apto para medir campos magnéticos estáticos y dinámicos.Un giroscopio es un dispositivo que utiliza la gravedad de La Tierra para ayudar a determinar la orientación. Los sensores giroscopios son dispositivos que detectan la velocidad angular, el cambio en el ángulo rotacional por unidad de tiempo. Una Unidad de Medida Inercial (IMU) es un dispositivo capaz de estimar y reportar estados dinámicos específicos como velocidades angulares y aceleraciones.
 
-## CALCULANDO EL ÁNGULO DE INCLINACIÓN CON EL ACELERÓMETRO DEL MPU6050
+## Calculando el ángulo de inclinación con el acelerómetro del MPU6050
 
 Si tenemos en cuenta que la única fuerza que actúa sobre el sensor es la fuerza de la gravedad. Entonces los valores que obtenemos en las componentes del acelerómetro corresponden a la gravedad y los ángulos de la resultante serán la inclinación del plano del sensor, puesto que la gravedad siempre es vertical.
 
