@@ -8,7 +8,7 @@
 
 
 
-Aceleración y acelerómetros
+## Aceleración y acelerómetros
 
 La aceleración es la variación de la velocidad por unidad de tiempo es decir razón de cambio en la velocidad respecto al tiempo: a=dV/dt Así mismo la segunda ley de Newton indica que en un cuerpo con masa constante, la aceleración del cuerpo es proporcional a la fuerza que actúa sobre él mismo: a=F/m Este segundo concepto es utilizado por los acelerómetros para medir la aceleración. Los acelerómetros internamente tienen un MEMS(MicroElectroMechanical Systems) que de forma similar a un sistema masa resorte permite medir la aceleración.
 
@@ -17,12 +17,12 @@ La aceleración es la variación de la velocidad por unidad de tiempo es decir r
 
 Con un acelerómetro podemos medir esta aceleración, teniendo en cuenta que a pesar que no exista movimiento, siempre el acelerómetro estará sensando la aceleración de la gravedad. Con el acelerómetro podemos hacer mediciones indirectas como por ejemplo si integramos la aceleración en el tiempo tenemos la velocidad y si la integramos nuevamente tenemos el desplazamiento, necesitando en ambos casos la velocidad y la posición inicial respectivamente.
 
-Conexión
+## Conexión
 
 ![image](https://github.com/azen200/I.M.U./assets/142634371/1ff8a89e-4d88-4192-aea4-f65048d52375)
 
 
-Programación
+## Programación
 
 `// Librerias I2C para controlar el mpu6050`
 
@@ -129,7 +129,7 @@ Programación
 `}`
 
 
-¿CÓMO PODEMOS CALIBRAR NUESTRO MPU6050?
+### ¿CÓMO PODEMOS CALIBRAR NUESTRO MPU6050?
 
 Esto es necesario ya que el sensor MPU6050 probablemente no se encuentre 100% en una posición horizontal, esto debido a que el sensor al ser soldado en el módulo puede estar desnivelado agregando un error en cada componente. Para solucionar este problema, se puede configurar en el módulo MPU6050 OFFSETS y de esta forma compensar los errores que podamos tener.
 
@@ -239,7 +239,7 @@ SKETCH:
 
 `}`
 
-¿CÓMO PODEMOS CALIBRAR NUESTRO MPU6050?
+## ¿CÓMO PODEMOS CALIBRAR NUESTRO MPU6050?
 
 Esto es necesario ya que el sensor MPU6050 probablemente no se encuentre 100% en una posición horizontal, esto debido a que el sensor al ser soldado en el módulo puede estar desnivelado agregando un error en cada componente. Para solucionar este problema, se puede configurar en el módulo MPU6050 OFFSETS y de esta forma compensar los errores que podamos tener.
 
@@ -441,7 +441,7 @@ SKETCH:
 
 Un acelerómetro es un dispositivo que mide la vibración o la aceleración del movimiento de una estructura.El magnetómetro es un dispositivo para medir campos magnéticos. Este magnetómetro es apto para medir campos magnéticos estáticos y dinámicos.Un giroscopio es un dispositivo que utiliza la gravedad de La Tierra para ayudar a determinar la orientación. Los sensores giroscopios son dispositivos que detectan la velocidad angular, el cambio en el ángulo rotacional por unidad de tiempo. Una Unidad de Medida Inercial (IMU) es un dispositivo capaz de estimar y reportar estados dinámicos específicos como velocidades angulares y aceleraciones.
 
-CALCULANDO EL ÁNGULO DE INCLINACIÓN CON EL ACELERÓMETRO DEL MPU6050
+## CALCULANDO EL ÁNGULO DE INCLINACIÓN CON EL ACELERÓMETRO DEL MPU6050
 
 Si tenemos en cuenta que la única fuerza que actúa sobre el sensor es la fuerza de la gravedad. Entonces los valores que obtenemos en las componentes del acelerómetro corresponden a la gravedad y los ángulos de la resultante serán la inclinación del plano del sensor, puesto que la gravedad siempre es vertical.
 
