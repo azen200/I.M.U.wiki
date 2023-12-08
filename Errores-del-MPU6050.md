@@ -1,4 +1,4 @@
-El MPU6050, como cualquier dispositivo o sensor, puede enfrentar varios problemas o errores durante su uso. Algunos de los problemas comunes asociados con el MPU6050 incluyen:
+El MPU6050, como cualquier dispositivo o sensor, puede enfrentar varios problemas o errores durante su uso. Algunos de los problemas mas comunes son:
 
 1. Problemas de conexión eléctrica: Asegúrate de que el MPU6050 esté correctamente conectado a la Raspberry Pi o al microcontrolador que estés utilizando. Errores en la conexión pueden resultar en la falta de comunicación entre el MPU6050 y el dispositivo principal.
 
@@ -17,3 +17,7 @@ El MPU6050, como cualquier dispositivo o sensor, puede enfrentar varios problema
 8. Problemas de filtrado de datos: Al combinar lecturas del acelerómetro y giroscopio para calcular ángulos, es posible que necesites implementar métodos de filtrado adecuados para obtener resultados estables y precisos.
 
 Al enfrentar problemas con el MPU6050, revisar estos aspectos y diagnosticar cada uno puede ayudarte a identificar y solucionar los errores en tu aplicación.
+
+Los problemas q me ocurrieron a mi fueron:
+
+Calibracion incorecta: Siempre antes de empezar un programa con el MPU6050 debemso calibarlo antes para q este en su pocision horizontal
