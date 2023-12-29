@@ -1,5 +1,4 @@
-yo soy Axel y este es mi proyecto.
-de aqui saque la informacion:
+Yo soy Axel y este es mi proyecto, de aquí saque la información:
 [https://www.bolanosdj.com.ar/MOVIL/ARDUINO2/TutorialMPU6050.pdf](https://www.bolanosdj.com.ar/MOVIL/ARDUINO2/TutorialMPU6050.pdf)
 
 # EL MPU6050
