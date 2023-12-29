@@ -1,11 +1,10 @@
 # EL MPU6050
 
- Para entender e MPU6050 necesitamos comprender su funcionamiento y como funciona. EL MPU6050 es una unidad de medición inercial o IMU (Inertial 
- Measurment Units) de 6 grados de libertad (DoF) pues combina un acelerómetro de 3 ejes y un giroscopio de 3 ejes. Este sensor es muy utilizado en 
+ Para entender e MPU6050 necesitamos comprender su funcionamiento y como funciona. EL MPU6050 es una unidad de medición inercial o IMU de 6 grados de libertad (Guiñada, Cabeceo, Alabeo) pues combina un acelerómetro de 3 ejes y un giroscopio de 3 ejes (x, y, z). Este sensor es muy utilizado en 
  navegación, goniometría, estabilización, etc.
 
-![image](https://github.com/azen200/I.M.U./assets/142634371/ba87fbf8-85e1-465c-9902-a47bed4c27f8)
 
+![image](https://github.com/azen200/I.M.U./assets/142634371/ba87fbf8-85e1-465c-9902-a47bed4c27f8)
 
 
 ## Aceleración y acelerómetros
