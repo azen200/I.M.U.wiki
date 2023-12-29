@@ -22,198 +22,88 @@ Esto es necesario ya que el sensor MPU6050 probablemente no se encuentre 100% en
 
 SKETCH:
 
-`// Librerias I2C para controlar el mpu6050`
+`#include <Wire.h>
+#include <MPU6050.h>
 
-`// la libreria MPU6050.h necesita I2Cdev.h, I2Cdev.h necesita Wire.h`
+MPU6050 mpu;
 
-`#include "I2Cdev.h"`
+int16_t ax, ay, az, gx, gy, gz;
+int16_t ax_offset, ay_offset, az_offset, gx_offset, gy_offset, gz_offset;
+const int samples = 1000;  // Número de muestras para la calibración
 
-`// la libreria MPU6050.h necesita I2Cdev.h, I2Cdev.h necesita Wire.h`
-
-`#include "I2Cdev.h"`
-
-`#include "MPU6050.h"`
-
-`#include "Wire.h"`
-
-`// La dirección del MPU6050 puede ser 0x68 o 0x69, dependiendo `
-
-`// del estado de AD0. Si no se especifica, 0x68 estará implicito`
-
-`MPU6050 sensor;`
-
-`// Valores RAW (sin procesar) del acelerometro y giroscopio en los ejes x,y,z`
-
-`int ax, ay, az;`
-
-`int gx, gy, gz;`
-
-`//Variables usadas por el filtro pasa bajos`
-
-`long f_ax,f_ay, f_az;`
-
-`int p_ax, p_ay, p_az;`
-
-`long f_gx,f_gy, f_gz;`
-
-`int p_gx, p_gy, p_gz;`
-
-`int counter=0;`
-
-`//Valor de los offsets`
-
-`int ax_o,ay_o,az_o;`
-
-`int gx_o,gy_o,gz_o;`
-
-`void setup() {`
-
-  `Serial.begin(57600);   //Iniciando puerto serial`
-
-  `Wire.begin();           //Iniciando I2C  `
-
-  `sensor.initialize();    //Iniciando el sensor`
-
-  `if (sensor.testConnection()) Serial.println("Sensor iniciado correctamente");`
-
-  `// Leer los offset los offsets anteriores`
-`  ax_o=sensor.getXAccelOffset();`
-
-  `ay_o=sensor.getYAccelOffset();`
-
-  `az_o=sensor.getZAccelOffset();`
-
-  `gx_o=sensor.getXGyroOffset();`
-
-  `gy_o=sensor.getYGyroOffset();`
-
-  `gz_o=sensor.getZGyroOffset();`
+void setup() {
+  Serial.begin(9600);
+  Wire.begin();
+  mpu.initialize();
   
- ` Serial.println("Offsets:");`
-
-  `Serial.print(ax_o); Serial.print("\t"); `
-
-  `Serial.print(ay_o); Serial.print("\t"); `
-
-  `Serial.print(az_o); Serial.print("\t"); `
-
-  `Serial.print(gx_o); Serial.print("\t"); `
-
-  `Serial.print(gy_o); Serial.print("\t");`
-
-  `Serial.print(gz_o); Serial.print("\t");`
-
-  `Serial.println("nnEnvie cualquier caracter para empezar la calibracionnn");  `
-
-  `// Espera un caracter para empezar a calibrar`
-
-  `while (true){if (Serial.available()) break;}  `
-
-  `Serial.println("Calibrando, no mover IMU");  `
-
-  
+  // Calibrar el acelerómetro y el giroscopio
+  calibrateMPU6050();
 }
 
-`void loop()`
+void loop() {
+  // Leer los valores del MPU6050
+  mpu.getMotion6(&ax, &ay, &az, &gx, &gy, &gz);
 
- `{`
+  // Aplicar compensación
+  ax -= ax_offset;
+  ay -= ay_offset;
+  az -= az_offset;
+  gx -= gx_offset;
+  gy -= gy_offset;
+  gz -= gz_offset;
 
-  `// Leer las aceleraciones y velocidades angulares`
+  // Imprimir los valores calibrados
+  Serial.print("Aceleración: ");
+  Serial.print(ax); Serial.print(", ");
+  Serial.print(ay); Serial.print(", ");
+  Serial.println(az);
 
-  `sensor.getAcceleration(&ax, &ay, &az);`
+  Serial.print("Giroscopio: ");
+  Serial.print(gx); Serial.print(", ");
+  Serial.print(gy); Serial.print(", ");
+  Serial.println(gz);
 
-  `sensor.getRotation(&gx, &gy, &gz);`
+  delay(100);
+}
 
-  `// Filtrar las lecturas`
+void calibrateMPU6050() {
+  `erial.println("Iniciando calibración. Mantén el MPU6050 estable en una posición plana.");
 
-  `f_ax = f_ax-(f_ax>>5)+ax;`
+  // Variables para almacenar sumas temporales
+  long ax_sum = 0, ay_sum = 0, az_sum = 0, gx_sum = 0, gy_sum = 0, gz_sum = 0;
 
-  `p_ax = f_ax>>5;`
+  // Realizar la calibración tomando múltiples muestras
+  for (int i = 0; i < samples; i++) {
+    mpu.getMotion6(&ax, &ay, &az, &gx, &gy, &gz);
+    ax_sum += ax;
+    ay_sum += ay;
+    az_sum += az;
+    gx_sum += gx;
+    gy_sum += gy;
+    gz_sum += gz;
+    delay(10);
+  }
 
-  `f_ay = f_ay-(f_ay>>5)+ay;`
+  // Calcular promedios
+  ax_offset = ax_sum / samples;
+  ay_offset = ay_sum / samples;
+  az_offset = az_sum / samples;
+  gx_offset = gx_sum / samples;
+  gy_offset = gy_sum / samples;
+  gz_offset = gz_sum / samples;
 
-  `p_ay = f_ay>>5;`
+  Serial.println("Calibración completada.");
+  Serial.print("Offset del acelerómetro: ");
+  Serial.print(ax_offset); Serial.print(", ");
+  Serial.print(ay_offset); Serial.print(", ");
+  Serial.println(az_offset);
 
-  `f_az = f_az-(f_az>>5)+az;`
+  Serial.print("Offset del giroscopio: ");
+  Serial.print(gx_offset); Serial.print(", ");
+  Serial.print(gy_offset); Serial.print(", ");
+  Serial.println(gz_offset);
+}`
 
-  `p_az = f_az>>5;`
-
-  `f_gx = f_gx-(f_gx>>3)+gx;`
-
-  `p_gx = f_gx>>3;`
-
-     `f_gy = f_gy-(f_gy>>3)+gy;`
-
-  `p_gy = f_gy>>3;`
-
-     `f_gz = f_gz-(f_gz>>3)+gz;`
-
-  `p_gz = f_gz>>3;`
-
-  `//Cada 100 lecturas corregir el offset`
-
-  `if (counter==100){`
-
-    `//Mostrar las lecturas separadas por un [tab]`
-
-    `Serial.print("promedio:"); Serial.print("t");`
-
-    `Serial.print(p_ax); Serial.print("\t");`
-
-    `Serial.print(p_ay); Serial.print("\t");`
-
-    `Serial.print(p_az); Serial.print("\t");`
-
-    `Serial.print(p_gx); Serial.print("\t");`
-
-    `Serial.print(p_gy); Serial.print("\t");`
-
-    `Serial.println(p_gz);`
-
-    `//Calibrar el acelerometro a 1g en el eje z (ajustar el offset)`
-
-    `if (p_ax>0) ax_o--;`
-
-    `else {ax_o++;}`
-
-    `if (p_ay>0) ay_o--;`
-
-    `else {ay_o++;}`
-
-    `if (p_az-16384>0) az_o--;`
-
-    `else {az_o++;}`
-    
-    `sensor.setXAccelOffset(ax_o);`
-
-    `sensor.setYAccelOffset(ay_o);`
-
-    `sensor.setZAccelOffset(az_o);`
-
-    `//Calibrar el giroscopio a 0º/s en todos los ejes (ajustar el offset)`
-
-    `if (p_gx>0) gx_o--;`
-
-    `else {gx_o++;}`
-
-    `if (p_gy>0) gy_o--;`
-
-    `else {gy_o++;}`
-
-    `if (p_gz>0) gz_o--;`
-
-    `else {gz_o++;}`
-    
-    `sensor.setXGyroOffset(gx_o);`
-
-    `sensor.setYGyroOffset(gy_o);`
-
-    `sensor.setZGyroOffset(gz_o);    `
-
-    `counter=0;`
-  `}`
-  `counter++;`
-`}`
 
 
 Un acelerómetro es un dispositivo que mide la vibración o la aceleración del movimiento de una estructura.El magnetómetro es un dispositivo para medir campos magnéticos. Este magnetómetro es apto para medir campos magnéticos estáticos y dinámicos.Un giroscopio es un dispositivo que utiliza la gravedad de La Tierra para ayudar a determinar la orientación. Los sensores giroscopios son dispositivos que detectan la velocidad angular, el cambio en el ángulo rotacional por unidad de tiempo. Una Unidad de Medida Inercial (IMU) es un dispositivo capaz de estimar y reportar estados dinámicos específicos como velocidades angulares y aceleraciones.
