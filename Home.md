@@ -1,3 +1,5 @@
+Aoy Axel y este es mi proyecto:
+
 # EL MPU6050
 
  Para entender e MPU6050 necesitamos comprender su funcionamiento y como funciona. EL MPU6050 es una unidad de medición inercial o IMU de 6 grados de libertad (Guiñada, Cabeceo, Alabeo) pues combina un acelerómetro de 3 ejes y un giroscopio de 3 ejes (x, y, z). Este sensor es muy utilizado en 
